@@ -41,14 +41,14 @@
                                 <td>{{ $post->title }}</td>
                                 <td>{{ $post->body }}</td>
                                 <td>{{ $post->user_id }}</td>
-                                <td>
+                                <!-- <td>
                                     @if (Auth::user()->can('view', $post))
                                         <a href="{{ route('post.index', parameters: $post->user_id) }}"
                                             class="btn btn-info">VIEW</a>
                                     @else
                                         <button class="btn btn-info" disabled>VIEW</button>
                                     @endif
-                                </td>
+                                </td> -->
                                 <td>
                                     @if (Auth::user()->can('edit', $post))
                                         <a href="{{ route('post.edit', $post->id) }}" class="btn btn-warning">EDIT</a>

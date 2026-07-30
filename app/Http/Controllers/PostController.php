@@ -13,9 +13,7 @@ use function Ramsey\Uuid\v1;
 
 class PostController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    
     public function index($id)
     {
         $user = User::findOrFail($id);
@@ -23,18 +21,14 @@ class PostController extends Controller
         return view('posts.index',compact('posts','user'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
+    
     public function create($id)
     {
         $user = User::findOrFail($id);
         return view('posts.create',compact('user'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
+    
     public function store(PostRequest $request)
     {
         $validated =  $request->validated();
@@ -42,17 +36,13 @@ class PostController extends Controller
         return redirect()->route('dashboard')->with('success','Post Added Successfully');
     }
 
-    /**
-     * Display the specified resource.
-     */
+    
     public function show(post $post)
     {
         //
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
+    
     public function edit($id)
     {
         $post = Post::findOrFail($id);
@@ -60,9 +50,7 @@ class PostController extends Controller
         return view ('posts.edit',compact('post','users'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
+    
     public function update(PostRequest $request,$id)
     {
         $validated = $request->validated();
@@ -73,9 +61,7 @@ class PostController extends Controller
         
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
+    
     public function destroy($id)
     {
         
