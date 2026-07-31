@@ -14,4 +14,6 @@ RUN mkdir -p storage/logs
 RUN chmod -R 775 storage bootstrap/cache
 RUN chown -R www-data:www-data storage bootstrap/cache
 
+ENV WEBROOT=/var/www/html/public
+
 EXPOSE 80
